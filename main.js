@@ -6,11 +6,12 @@ const path = require('path');
 const readlineSync = require('readline-sync');
 
 // Connect to MongoDB
-mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/vaultdb', {
-  useNewUrlParser: true,
-  useUnifiedTopology: true
-}).then(() => console.log('MongoDB Connected'))
-  .catch(err => console.log('MongoDB Error:', err));
+mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/vaultdb?directConnection=true')
+.then(() => console.log('MongoDB Connected'))
+.catch(err => {
+  console.log('MongoDB Connection Error:', err.message);
+  console.log('Make sure MongoDB is running on localhost:27017');
+});
 
 // Record Schema
 const RecordSchema = new mongoose.Schema({
