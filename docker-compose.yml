@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - vault-network
+
+  app:
+    build: .  #Build from Dockerfile instead of using pre-built image
+    container_name: vault-app
+    environment:
+      - MONGODB_URI=mongodb://mongodb:27017/vaultdb
+    depends_on:
+      - mongodb
+    networks:
+      - vault-network
+    stdin_open: true
+    tty: true
+
+volumes:
+  mongodb_data:
+
+networks:
+  vault-network:
+    driver: bridge
